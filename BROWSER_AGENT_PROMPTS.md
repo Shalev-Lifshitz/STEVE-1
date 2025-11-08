@@ -2,7 +2,7 @@
 
 Use these prompts to deploy 3 browser agents working in parallel on the multiplayer implementation.
 
-**Working Directory**: /home/neo/STEVE-1 (local filesystem)
+**Repository**: https://github.com/Seraphiel102/STEVE-1
 
 ---
 
@@ -14,7 +14,7 @@ Use these prompts to deploy 3 browser agents working in parallel on the multipla
 ```
 You are working on the STEVE-1 Multiplayer Voice Chat project. Your specific task is to set up the Minecraft server infrastructure.
 
-Working Directory: /home/neo/STEVE-1
+Repository: https://github.com/Seraphiel102/STEVE-1
 
 Read the following files to understand the project:
 - README.md
@@ -55,7 +55,7 @@ When complete, create a STATUS_AGENT1.md file summarizing what you accomplished 
 ```
 You are working on the STEVE-1 Multiplayer Voice Chat project. Your specific task is to set up the MineFlayer bot client.
 
-Working Directory: /home/neo/STEVE-1
+Repository: https://github.com/Seraphiel102/STEVE-1
 
 Read the following files to understand the project:
 - README.md
@@ -101,7 +101,7 @@ When complete, create a STATUS_AGENT2.md file summarizing what you accomplished,
 ```
 You are working on the STEVE-1 Multiplayer Voice Chat project. Your specific task is to build the Python action bridge that connects STEVE-1 to the MineFlayer bot.
 
-Working Directory: /home/neo/STEVE-1
+Repository: https://github.com/Seraphiel102/STEVE-1
 
 Read the following files to understand the project:
 - README.md

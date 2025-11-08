@@ -1,0 +1,23 @@
+{
+  "name": "steve1-bot",
+  "version": "1.0.0",
+  "description": "MineFlayer bot client for STEVE-1 AI agent with IPC bridge",
+  "main": "bot.js",
+  "scripts": {
+    "start": "node bot.js",
+    "bridge": "node bridge-server.js",
+    "test": "node test-connection.js"
+  },
+  "keywords": [
+    "minecraft",
+    "bot",
+    "steve1",
+    "mineflayer",
+    "ipc"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "mineflayer": "^4.20.1"
+  }
+}

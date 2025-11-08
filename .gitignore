@@ -64,3 +64,24 @@ Thumbs.db
 test_output/
 debug_output/
 *.out
+
+# Node.js (steve1-bot)
+steve1-bot/node_modules/
+steve1-bot/package-lock.json
+steve1-bot/*.log
+steve1-bot/npm-debug.log*
+steve1-bot/yarn-debug.log*
+steve1-bot/yarn-error.log*
+
+# Minecraft server
+minecraft-server/
+*.jar
+server.properties
+eula.txt
+world/
+logs/
+usercache.json
+banned-ips.json
+banned-players.json
+ops.json
+whitelist.json

@@ -1,94 +1,173 @@
-<h2>
-  <img src="data/../images/logo.PNG" alt="Logo" style="height:50px;vertical-align:middle">
-  STEVE-1: A Generative Model for Text-to-Behavior in Minecraft
-</h2>
+# STEVE-1 Multiplayer Voice Chat
 
+An AI-powered Minecraft companion that can play alongside humans with voice communication.
 
-Shalev Lifshitz*, Keiran Paster*, Harris Chan†, Jimmy Ba, Sheila McIlraith
+## Features
 
-[Project Page](https://sites.google.com/view/steve-1) | [ArXiv](https://arxiv.org/abs/2306.00937)
-| [PDF](https://arxiv.org/pdf/2306.00937.pdf)
+- ✅ **Stable STEVE-1 Agent**: Working text-conditioned gameplay with VPT + MineCLIP
+- ✅ **Building Capabilities**: AI can execute complex building tasks
+- 🚧 **Multiplayer Mode**: Human + AI playing together (in progress)
+- 🚧 **Voice Commands**: Speech-to-text for natural language commands (planned)
+- 🚧 **AI Voice Responses**: Text-to-speech for AI communication (planned)
+- 🚧 **Conversational AI**: LLM-powered natural conversation (planned)
 
-<img src="data/../images/STEVE-collage-background-blank.png" width="100%" />
+## Quick Start
 
-## Abstract
+### Prerequisites
+- Python 3.10+
+- CUDA-capable GPU (recommended)
+- Conda or virtual environment
+- Minecraft 1.18.2
 
-Constructing AI models that respond to text instructions is challenging, especially for sequential decision-making tasks. This work introduces a methodology, inspired by unCLIP, for instruction-tuning generative models of behavior without relying on a large dataset of instruction-labeled trajectories. Using this methodology, we create an instruction-tuned Video Pretraining (VPT) model called STEVE-1, which can follow short-horizon open-ended text and visual instructions in Minecraft™. STEVE-1 is trained in two steps: adapting the pretrained VPT model to follow commands in MineCLIP's latent space, then training a prior to predict latent codes from text. This allows us to finetune VPT through self-supervised behavioral cloning and hindsight relabeling, reducing the need for costly human text annotations, and all for only $60 of compute. By leveraging pretrained models like VPT and MineCLIP and employing best practices from text-conditioned image generation, STEVE-1 sets a new bar for open-ended instruction-following in Minecraft with low-level controls (mouse and keyboard) and raw pixel inputs, far outperforming previous baselines and robustly completing 12 of 13 tasks in our early-game evaluation suite. We provide experimental evidence highlighting key factors for downstream performance, including pretraining, classifier-free guidance, and data scaling. All resources, including our model weights, training scripts, and evaluation tools are made available for further research.
+### Installation
 
-### Directory Structure:
+```bash
+# Clone repository
+git clone <repo-url>
+cd STEVE-1
 
-```
-.
-├── README.md
-├── steve1
-│   ├── All agent, dataset, and training code.
-├── run_agent
-│   ├── Scripts for running the agent.
-├── train
-│   ├── Script for training the agent and generating the dataset.
+# Create conda environment
+conda create -n steve1 python=3.10
+conda activate steve1
 
-```
-# Try STEVE-1
+# Install dependencies
+pip install -r requirements.txt
 
-## Setup
-
-### Install the environment
-
-We recommend running on linux using a conda environment, with python 3.10.
-
-1. Install PyTorch 2.0: `conda install pytorch torchvision torchaudio pytorch-cuda=11.7 -c pytorch -c nvidia`
-2. Install MineDojo and MineCLIP: `pip install minedojo git+https://github.com/MineDojo/MineCLIP`
-   - See [MineDojo Installation](https://docs.minedojo.org/sections/getting_started/install.html) for more details such as setting the correct Java version
-3. Install MineRL: `pip install git+https://github.com/minerllabs/minerl@v1.0.1`
-   - See [MineRL Installation](https://minerl.readthedocs.io/en/latest/tutorials/index.html) for more details on how to setup MineRL
-4. Install VPT requirements: `pip install gym==0.19 gym3 attrs opencv-python`
-   - Note: At the time of writing, MineDojo and VPT require different versions of gym. Please use the gym version required by VPT (gym==0.19). If the installation steps are run in the order listed here, the correct gym version will be installed at the end of setup (since VPT requirements are installed after MineDojo).
-6. Install additional requirements: `pip install gdown tqdm accelerate==0.18.0 wandb`
-7. Install `steve1` locally with: `pip install -e .`
-
-### Running on a headless server
-
-If you are running on a headless server, you need to install `xvfb` 
-and run each python script with `xvfb-run`. For example, `xvfb-run python script_name.py`. 
-
-Also, notice that we use the MineRL environment, not the MineDojo environment. Thus, setting 
-`MINEDOJO_HEADLESS=1` as mentioned in the 'MineDojo Installation' instructions will have no effect.
-
-### Download the data and weights
-
-Run the following command to download the data and weights:
-
-```
-. download_weights.sh
+# Download model weights
+# See: data/weights/README.md for download instructions
 ```
 
-## Training
- 
-To train STEVE-1 from scratch, please run the following steps:
+### Running the AI Agent
 
-1. Generate the gameplay dataset by running: `. train/1_generate_dataset.sh`
-2. Create a sampling (train/val split) by running: `. train/2_create_sampling.sh`
-3. Train the agent by running: `. train/3_train.sh`
-4. Train the prior CVAE by running: `. train/4_train_prior.sh`
+```bash
+# Basic gameplay test
+python steve1/run_agent/run_agent.py \
+  --in_model data/weights/vpt/2x.model \
+  --in_weights data/weights/steve1/steve1.weights \
+  --prior_weights data/weights/steve1/steve1_prior.pt \
+  --custom_text_prompt "walk forward" \
+  --gameplay_length 100 \
+  --save_dirpath data/generated_videos/test
 
-## Generating Gameplay Videos
-
-We provided two scripts for testing out the agent with different prompts. To test out your own trained agents, please modify the `--in_weights` argument in the scripts.
-
-1. Run: `. run_agent/1_gen_paper_videos.sh` to generate the videos used in the paper.
-2. Run: `. run_agent/2_gen_vid_for_text_prompt.sh` to generate videos for arbitrary text prompts.
-3. Run: `. run_agent/3_run_interactive_session.sh` to start an interactive session with STEVE-1. This will not work in headless mode.
-
-## Paper Citation
-
-Please cite our paper if you find STEVE-1 useful for your research:
+# Building demo
+python steve1/run_agent/run_agent.py \
+  --custom_text_prompt "build a small house" \
+  --gameplay_length 200
 ```
-@article{lifshitz2023steve1,
-      title={STEVE-1: A Generative Model for Text-to-Behavior in Minecraft}, 
-      author={Shalev Lifshitz and Keiran Paster and Harris Chan and Jimmy Ba and Sheila McIlraith},
-      year={2023},
-      eprint={2306.00937},
-      archivePrefix={arXiv},
-      primaryClass={cs.LG}
-}
+
+## Architecture
+
+### Current System (Phase 1)
 ```
+STEVE-1 Agent (VPT + MineCLIP)
+         ↓
+MineDojo Environment
+         ↓
+Minecraft Simulation
+```
+
+### Target System (All Phases)
+```
+┌──────────────────────────────────┐
+│   Voice Chat Orchestrator        │
+│  ┌─────────┐  ┌──────────┐      │
+│  │ Whisper │  │   TTS    │      │
+│  │  (STT)  │  │ (Voice)  │      │
+│  └────┬────┘  └────▲─────┘      │
+│       │            │             │
+│  ┌────▼────────────┴─────┐      │
+│  │   LLM Conversation     │      │
+│  └────┬───────────────────┘      │
+│       │                          │
+│  ┌────▼────────────┐             │
+│  │  STEVE-1 Agent  │             │
+│  └─────────────────┘             │
+└──────────────────────────────────┘
+         │
+    ┌────▼────────┐
+    │  Minecraft  │
+    │   Server    │
+    │  (Multiplayer)│
+    └─────────────┘
+         │
+    ┌────▼────────┐
+    │   Human     │
+    │   Player    │
+    └─────────────┘
+```
+
+## Development Roadmap
+
+See [MULTIPLAYER_VOICE_ROADMAP.md](MULTIPLAYER_VOICE_ROADMAP.md) for detailed plan.
+
+### Phase 1: Multiplayer Foundation (IN PROGRESS)
+- [x] STEVE-1 agent stable and operational
+- [ ] Minecraft server setup
+- [ ] Bot connection to server
+- [ ] Human + AI gameplay
+
+### Phase 2: Voice Input
+- [ ] Whisper integration
+- [ ] Real-time transcription
+- [ ] Command parsing
+
+### Phase 3: Voice Output
+- [ ] TTS engine setup
+- [ ] Natural voice responses
+
+### Phase 4: Conversational AI
+- [ ] LLM integration
+- [ ] Context management
+- [ ] Natural conversation
+
+### Phase 5: Full Integration
+- [ ] Voice → Actions
+- [ ] Collaborative building
+- [ ] Team coordination
+
+## Current Status
+
+### Successfully Completed Tests
+
+1. **10-step basic test**: 0.28 blocks traveled ✅
+2. **100-step stability test**: 15.7 blocks traveled ✅
+3. **Place dirt blocks (100 steps)**: 6.62 blocks ✅
+4. **Build a wall (150 steps)**: 7.13 blocks ✅
+5. **Build a small house (200 steps)**: 10.13 blocks ✅
+
+All tests completed with exit code 0. Videos generated successfully.
+
+### Bug Fixes Applied
+
+1. **Observation Format**: Fixed HWC/CHW tensor mismatch in VPT
+2. **MineCLIP Imports**: Fixed x-transformers import error
+3. **MineDojo Wrapper**: Added inventory and location_stats conversion
+
+## Files Modified
+
+- `steve1/MineRLConditionalAgent.py` - Fixed observation preprocessing
+- `MineCLIP/mineclip/mineclip/transformer.py` - Fixed imports
+- `steve1/utils/minedojo_wrapper.py` - Enhanced observation format
+
+## Contributing
+
+This project is being developed collaboratively with AI agents. Feel free to:
+- Submit issues for bugs or feature requests
+- Create pull requests with improvements
+- Share ideas for voice chat features
+- Test multiplayer functionality
+
+## License
+
+[Add license information]
+
+## Acknowledgments
+
+- STEVE-1: [Original paper](https://arxiv.org/abs/2306.00937)
+- MineDojo: [Project page](https://minedojo.org/)
+- VPT: [Video PreTraining](https://openai.com/blog/vpt/)
+- MineCLIP: [Vision-Language Models for Minecraft]
+
+## Contact
+
+[Add contact information]

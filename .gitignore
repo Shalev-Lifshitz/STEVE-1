@@ -64,3 +64,12 @@ Thumbs.db
 test_output/
 debug_output/
 *.out
+
+# Minecraft Server
+minecraft-server/world/
+minecraft-server/logs/
+minecraft-server/*.jar
+minecraft-server/cache/
+minecraft-server/plugins/
+minecraft-server/libraries/
+minecraft-server/versions/

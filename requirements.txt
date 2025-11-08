@@ -1,0 +1,50 @@
+# STEVE-1 Production Requirements
+# Generated: 2025-11-07
+# Python 3.10+ required
+
+# Core ML/DL frameworks
+torch==2.10.0.dev
+numpy==1.26.0
+einops==0.8.1
+einx==0.3.0
+
+# MineCLIP and VPT dependencies
+x-transformers==0.27.1
+open_clip_torch==2.28.0
+clip @ git+https://github.com/openai/CLIP.git
+ftfy==6.3.1
+regex==2024.11.6
+
+# Minecraft environment
+gym==0.21.0
+minerl==1.0.0
+Pillow==11.0.0
+opencv-python==4.11.0.96
+av==14.0.3
+
+# Model utilities
+transformers==4.48.0
+accelerate==1.11.0
+safetensors==0.5.2
+
+# Video and data processing
+imageio==2.36.2
+imageio-ffmpeg==0.5.1
+gdown==5.2.0
+
+# Configuration and logging
+pyyaml==6.0.2
+coloredlogs==15.0.1
+
+# Production monitoring
+psutil==7.0.0
+pynvml==12.560.32
+
+# Testing and development
+pytest==8.3.5
+pytest-cov==6.0.0
+
+# Additional dependencies
+attrs==25.4.0
+cloudpickle==1.6.0
+daemoniker==0.2.3

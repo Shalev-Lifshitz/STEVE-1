@@ -100,7 +100,11 @@ class MineRLConditionalAgent(MineRLAgent):
         if device is None:
             device = self.device
 
-        agent_input = resize_image(minerl_obs["pov"], AGENT_RESOLUTION)[None]
+        # resize_image (cv2.resize) expects and returns HWC format
+        # ImpalaCNN expects HWC format - it will transpose internally to BCHW
+        # Keep HWC format and add batch dimension
+        img_hwc = resize_image(minerl_obs["pov"], AGENT_RESOLUTION)
+        agent_input = img_hwc[None]  # Add batch dimension -> (B, H, W, C)
         agent_input = {"img": th.from_numpy(agent_input).to(device)}
 
         # MODIFIED

@@ -22,10 +22,26 @@ def load_mineclip_wconfig():
     return load(MINECLIP_CONFIG, device=DEVICE)
 
 
-def make_env(seed):
-    from minerl.herobraine.env_specs.human_survival_specs import HumanSurvival
-    print('Loading MineRL...')
-    env = HumanSurvival(**ENV_KWARGS).make()
+def make_env(seed, use_minestudio=True):
+    """
+    Create Minecraft environment.
+
+    Args:
+        seed: Random seed for reproducibility
+        use_minestudio: If True, use MineStudio (3x faster). If False, use MineDojo.
+
+    Returns:
+        Initialized Minecraft environment
+    """
+    if use_minestudio:
+        from steve1.utils.minestudio_wrapper import make_minestudio_env
+        print('Loading MineStudio environment (3x faster than MineDojo)...')
+        env = make_minestudio_env(**ENV_KWARGS)
+    else:
+        from steve1.utils.minedojo_wrapper import make_minedojo_env
+        print('Loading MineDojo environment (MineRL-compatible)...')
+        env = make_minedojo_env(**ENV_KWARGS)
+
     print('Starting new env...')
     env.reset()
     if seed is not None:
@@ -34,10 +50,29 @@ def make_env(seed):
     return env
 
 
-def make_agent(in_model, in_weights, cond_scale):
+def make_agent(in_model, in_weights, cond_scale, use_minestudio=True):
+    """
+    Create STEVE-1 agent.
+
+    Args:
+        in_model: Path to model file
+        in_weights: Path to weights file
+        cond_scale: Conditioning scale for agent
+        use_minestudio: If True, use MineStudio. If False, use MineDojo.
+
+    Returns:
+        Initialized agent
+    """
     print(f'Loading agent with cond_scale {cond_scale}...')
     agent_policy_kwargs, agent_pi_head_kwargs = load_model_parameters(in_model)
-    env = gym.make("MineRLBasaltFindCave-v0")
+
+    if use_minestudio:
+        from steve1.utils.minestudio_wrapper import make_minestudio_env
+        env = make_minestudio_env(**ENV_KWARGS)
+    else:
+        from steve1.utils.minedojo_wrapper import make_minedojo_env
+        env = make_minedojo_env(**ENV_KWARGS)
+
     # Make conditional agent
     agent = MineRLConditionalAgent(env, device='cuda', policy_kwargs=agent_policy_kwargs,
                                    pi_head_kwargs=agent_pi_head_kwargs)
@@ -47,8 +82,21 @@ def make_agent(in_model, in_weights, cond_scale):
     return agent
 
 
-def load_mineclip_agent_env(in_model, in_weights, seed, cond_scale):
+def load_mineclip_agent_env(in_model, in_weights, seed, cond_scale, use_minestudio=True):
+    """
+    Load MineCLIP, agent, and environment.
+
+    Args:
+        in_model: Path to model file
+        in_weights: Path to weights file
+        seed: Random seed
+        cond_scale: Conditioning scale
+        use_minestudio: If True, use MineStudio (3x faster). If False, use MineDojo.
+
+    Returns:
+        agent, mineclip, env tuple
+    """
     mineclip = load_mineclip_wconfig()
-    agent = make_agent(in_model, in_weights, cond_scale=cond_scale)
-    env = make_env(seed)
+    agent = make_agent(in_model, in_weights, cond_scale=cond_scale, use_minestudio=use_minestudio)
+    env = make_env(seed, use_minestudio=use_minestudio)
     return agent, mineclip, env

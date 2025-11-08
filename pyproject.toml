@@ -1,0 +1,248 @@
+[build-system]
+requires = ["setuptools>=70.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "steve1"
+version = "1.0.0"
+description = "A Generative Model for Text-to-Behavior in Minecraft"
+authors = [
+    {name = "Shalev Lifshitz"},
+    {name = "Keiran Paster"},
+    {name = "Harris Chan"},
+    {name = "Jimmy Ba"},
+    {name = "Sheila McIlraith"},
+]
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+keywords = [
+    "minecraft",
+    "reinforcement-learning",
+    "minecraft-agent",
+    "mineclip",
+    "video-pretraining",
+    "behavior-cloning",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Games/Entertainment",
+]
+
+dependencies = [
+    # Core ML frameworks
+    "torch>=2.0.0",
+    "torchvision>=0.15.0",
+    "numpy>=1.24.0,<2.0",  # Pin to 1.x for compatibility
+
+    # Computer vision
+    "opencv-python>=4.8.0",
+    "Pillow>=10.0.0",
+
+    # Modern gym replacement (compatible with Python 3.13)
+    "gymnasium>=0.29.0",
+
+    # Training infrastructure
+    "accelerate>=0.34.0",
+    "transformers>=4.35.0",
+
+    # Experiment tracking
+    "wandb>=0.16.0",
+
+    # Utilities
+    "tqdm>=4.66.0",
+    "gdown>=5.0.0",
+    "attrs>=23.0.0",
+]
+
+[project.optional-dependencies]
+# Development tools
+dev = [
+    "ruff>=0.8.0",
+    "mypy>=1.13.0",
+    "pytest>=8.0.0",
+    "pytest-cov>=6.0.0",
+    "pytest-asyncio>=0.24.0",
+    "pytest-benchmark>=5.0.0",
+    "pre-commit>=4.0.0",
+    "ipython>=8.12.0",
+    "jupyterlab>=4.0.0",
+]
+
+# Training-specific dependencies
+train = [
+    "warmup-scheduler-pytorch>=0.1.0",
+]
+
+# MineCLIP integration (optional, requires additional setup)
+mineclip = [
+    "minedojo>=0.1.0",
+]
+
+# All optional dependencies
+all = [
+    "steve1[dev,train,mineclip]",
+]
+
+[project.urls]
+Homepage = "https://sites.google.com/view/steve-1"
+Repository = "https://github.com/Shalev-Lifshitz/STEVE-1"
+Paper = "https://arxiv.org/abs/2306.00937"
+Documentation = "https://github.com/Shalev-Lifshitz/STEVE-1/tree/main/docs"
+Issues = "https://github.com/Shalev-Lifshitz/STEVE-1/issues"
+
+[project.scripts]
+steve1-train = "steve1.training.train:main"
+steve1-run = "steve1.run_agent.run_agent:main"
+steve1-interactive = "steve1.run_agent.run_interactive:main"
+
+[tool.setuptools]
+packages = ["steve1"]
+
+[tool.setuptools.package-data]
+steve1 = ["py.typed"]
+
+# Ruff configuration - Modern Python linter and formatter
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["steve1", "tests"]
+extend-exclude = [
+    ".git",
+    ".mypy_cache",
+    ".pytest_cache",
+    ".ruff_cache",
+    "__pycache__",
+    "build",
+    "dist",
+    "data",
+    "*.egg-info",
+]
+
+[tool.ruff.lint]
+select = [
+    "E",      # pycodestyle errors
+    "W",      # pycodestyle warnings
+    "F",      # pyflakes
+    "I",      # isort
+    "B",      # flake8-bugbear
+    "C4",     # flake8-comprehensions
+    "UP",     # pyupgrade
+    "ARG",    # flake8-unused-arguments
+    "SIM",    # flake8-simplify
+    "PTH",    # flake8-use-pathlib
+    "RET",    # flake8-return
+    "TRY",    # tryceratops
+    "PERF",   # Perflint
+    "NPY",    # NumPy-specific rules
+]
+ignore = [
+    "E501",    # line too long (handled by formatter)
+    "B008",    # function call in argument defaults
+    "TRY003",  # Avoid specifying long messages outside exception class
+    "ARG002",  # Unused method argument (common in overrides)
+    "ARG001",  # Unused function argument
+    "UP007",   # Use X | Y for type annotations (keep Optional for readability)
+]
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["F401"]  # Allow unused imports in __init__.py
+"tests/**/*.py" = ["ARG", "PTH"]  # Allow unused args and non-pathlib in tests
+
+[tool.ruff.lint.isort]
+known-first-party = ["steve1"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+line-ending = "auto"
+
+# MyPy configuration - Static type checker
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false  # Gradually enable
+disallow_incomplete_defs = false
+check_untyped_defs = true
+no_implicit_optional = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+warn_no_return = true
+strict_equality = true
+pretty = true
+show_error_context = true
+show_error_codes = true
+
+# Ignore missing imports for third-party libraries without stubs
+[[tool.mypy.overrides]]
+module = [
+    "cv2.*",
+    "mineclip.*",
+    "minerl.*",
+    "gym3.*",
+    "minedojo.*",
+    "warmup_scheduler_pytorch.*",
+    "accelerate.*",
+]
+ignore_missing_imports = true
+
+# Pytest configuration
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = [
+    "--strict-markers",
+    "--strict-config",
+    "--cov=steve1",
+    "--cov-report=html",
+    "--cov-report=term-missing:skip-covered",
+    "--cov-branch",
+    "-ra",  # Show summary of all test outcomes
+    "-v",
+]
+markers = [
+    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+    "integration: marks tests as integration tests",
+    "gpu: marks tests that require GPU",
+]
+filterwarnings = [
+    "error",
+    "ignore::DeprecationWarning",
+    "ignore::PendingDeprecationWarning",
+]
+
+# Coverage configuration
+[tool.coverage.run]
+branch = true
+source = ["steve1"]
+omit = [
+    "*/tests/*",
+    "*/test_*.py",
+    "*/__init__.py",
+]
+
+[tool.coverage.report]
+precision = 2
+show_missing = true
+skip_covered = false
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if __name__ == .__main__.:",
+    "if TYPE_CHECKING:",
+    "class .*\\bProtocol\\):",
+    "@(abc\\.)?abstractmethod",
+]

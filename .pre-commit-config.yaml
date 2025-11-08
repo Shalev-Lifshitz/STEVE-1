@@ -1,0 +1,109 @@
+# Pre-commit hooks for STEVE-1
+# Install with: pre-commit install
+# Run manually: pre-commit run --all-files
+
+repos:
+  # Ruff - Fast Python linter and formatter
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.8.4
+    hooks:
+      # Run the linter
+      - id: ruff
+        args: [--fix, --exit-non-zero-on-fix]
+        types_or: [python, pyi]
+      # Run the formatter
+      - id: ruff-format
+        types_or: [python, pyi]
+
+  # MyPy - Static type checker
+  - repo: https://github.com/pre-commit/mirrors-mypy
+    rev: v1.13.0
+    hooks:
+      - id: mypy
+        additional_dependencies:
+          - types-tqdm
+          - numpy
+          - torch
+        args: [--ignore-missing-imports, --scripts-are-modules]
+        exclude: ^(tests/|steve1/VPT/lib/)
+
+  # Standard pre-commit hooks
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      # Trim trailing whitespace
+      - id: trailing-whitespace
+        args: [--markdown-linebreak-ext=md]
+      # Ensure files end with newline
+      - id: end-of-file-fixer
+      # Check YAML syntax
+      - id: check-yaml
+        args: [--safe]
+      # Check TOML syntax
+      - id: check-toml
+      # Check for large files
+      - id: check-added-large-files
+        args: [--maxkb=1000]
+      # Check for merge conflicts
+      - id: check-merge-conflict
+      # Check for debug statements
+      - id: debug-statements
+      # Check Python AST
+      - id: check-ast
+      # Check for case conflicts on case-insensitive filesystems
+      - id: check-case-conflict
+      # Check docstring is first
+      - id: check-docstring-first
+      # Detect private keys
+      - id: detect-private-key
+      # Fix mixed line endings
+      - id: mixed-line-ending
+        args: [--fix=lf]
+      # Check JSON syntax
+      - id: check-json
+      # Pretty format JSON
+      - id: pretty-format-json
+        args: [--autofix, --no-sort-keys]
+        files: \.(json)$
+        exclude: ^(data/|\.vscode/)
+
+  # Check for common security issues
+  - repo: https://github.com/PyCQA/bandit
+    rev: 1.7.10
+    hooks:
+      - id: bandit
+        args: [-c, pyproject.toml]
+        additional_dependencies: ["bandit[toml]"]
+        exclude: ^tests/
+
+  # Markdown linting
+  - repo: https://github.com/igorshubovych/markdownlint-cli
+    rev: v0.43.0
+    hooks:
+      - id: markdownlint
+        args: [--fix]
+        exclude: ^(CHANGELOG\.md|data/)
+
+# Configure default settings
+default_language_version:
+  python: python3.10
+
+# Files to exclude from all hooks
+exclude: |
+  (?x)^(
+      data/.*|
+      \.git/.*|
+      \.mypy_cache/.*|
+      \.pytest_cache/.*|
+      \.ruff_cache/.*|
+      __pycache__/.*|
+      build/.*|
+      dist/.*|
+      .*\.egg-info/.*
+  )$
+
+# Fail fast - stop on first failure
+fail_fast: false
+
+# Use system Python
+default_stages: [commit, push]

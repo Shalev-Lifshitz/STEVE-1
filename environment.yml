@@ -1,0 +1,77 @@
+name: steve1
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+  - defaults
+dependencies:
+  # Python
+  - python=3.10
+
+  # CUDA toolkit (compatible with RTX 5070)
+  - cudatoolkit=11.7
+  - cudnn=8.9.7.29
+
+  # Core scientific stack
+  - numpy=1.26.0
+  - scipy=1.14.1
+
+  # Video processing
+  - ffmpeg=4.2.2
+  - opencv=4.11.0
+
+  # System utilities
+  - git
+  - wget
+  - unzip
+
+  # pip dependencies
+  - pip>=24.0
+  - pip:
+    # Core ML frameworks
+    - torch==2.10.0.dev
+    - einops==0.8.1
+    - einx==0.3.0
+
+    # CRITICAL: x-transformers pinned to compatible version
+    - x-transformers==0.27.1
+
+    # MineCLIP and CLIP
+    - open_clip_torch==2.28.0
+    - git+https://github.com/openai/CLIP.git
+    - ftfy==6.3.1
+    - regex==2024.11.6
+
+    # Minecraft environment
+    - gym==0.21.0
+    - minerl==1.0.0
+    - Pillow==11.0.0
+    - opencv-python==4.11.0.96
+    - av==14.0.3
+
+    # Model utilities
+    - transformers==4.48.0
+    - accelerate==1.11.0
+    - safetensors==0.5.2
+
+    # Video and data
+    - imageio==2.36.2
+    - imageio-ffmpeg==0.5.1
+    - gdown==5.2.0
+
+    # Configuration and logging
+    - pyyaml==6.0.2
+    - coloredlogs==15.0.1
+
+    # Production monitoring
+    - psutil==7.0.0
+    - pynvml==12.560.32
+
+    # Testing
+    - pytest==8.3.5
+    - pytest-cov==6.0.0
+
+    # Additional utilities
+    - attrs==25.4.0
+    - cloudpickle==1.6.0
+    - daemoniker==0.2.3

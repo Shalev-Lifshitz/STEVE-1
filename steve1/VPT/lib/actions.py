@@ -1,8 +1,13 @@
 import attr
-import minerl.herobraine.hero.mc as mc
 import numpy as np
 
 from steve1.VPT.lib.minecraft_util import store_args
+
+# Try to import MineRL, fall back to stub if not available
+try:
+    import minerl.herobraine.hero.mc as mc
+except ImportError:
+    from steve1.VPT.lib.minerl_stub import mc
 
 
 class Buttons:

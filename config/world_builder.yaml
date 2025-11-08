@@ -1,0 +1,201 @@
+# World Builder Configuration
+
+# Strategic Planning Layer (DeepHermes 70B)
+strategic_layer:
+  model: hermes
+  port: 8084
+  enabled: true
+  planning_interval: 100  # steps between strategic replanning
+  max_plan_steps: 10      # maximum steps in strategic plan
+  temperature: 0.7        # sampling temperature
+  max_tokens: 512         # maximum response tokens
+
+# Tactical Planning Layer (Nemotron ACE Reason)
+tactical_layer:
+  model: nemotron
+  port: 8083
+  enabled: true
+  action_interval: 10     # steps between tactical updates
+  temperature: 0.5        # sampling temperature
+  max_tokens: 64          # maximum response tokens
+  enable_error_detection: true
+  retry_on_failure: 3     # retry attempts on failure
+
+# Reactive Control Layer (Celeste 32B)
+reactive_layer:
+  model: celeste
+  port: 8086
+  enabled: true
+  temperature: 0.3        # sampling temperature
+  max_tokens: 16          # maximum response tokens
+
+  # Emergency thresholds
+  emergency_threshold:
+    health: 4.0           # health below this triggers emergency
+    hunger: 2.0           # hunger below this triggers emergency
+
+  # Dangerous entities that trigger reactive response
+  dangerous_entities:
+    - zombie
+    - skeleton
+    - creeper
+    - spider
+    - enderman
+    - witch
+    - slime
+    - phantom
+
+# STEVE-1 Execution Layer
+execution_layer:
+  vpt_model: data/weights/vpt/2x.model
+  steve1_weights: data/weights/steve1/steve1.weights
+  prior_weights: data/weights/steve1/steve1_prior.pt
+  mineclip_weights: data/weights/mineclip/attn.pth
+
+  cond_scale: 6.0         # conditioning scale for prompts
+  gameplay_length: 1000   # default max steps per task
+
+  # Environment settings
+  environment:
+    image_size: [640, 360]
+    fov: 70
+    render_distance: 8
+    event_level_control: true
+
+# Multi-Agent Coordination (experimental)
+multi_agent:
+  enabled: false
+  max_agents: 4
+  coordination_mode: spatial_division  # spatial_division, task_based, hybrid
+
+  collision_avoidance:
+    enabled: true
+    min_distance: 3.0     # blocks
+    check_interval: 5     # steps
+
+  resource_sharing:
+    enabled: true
+    lock_timeout: 100     # steps before auto-release
+
+# Performance Optimization
+performance:
+  # Prompt caching
+  prompt_cache:
+    enabled: true
+    max_size: 1000        # maximum cached prompts
+    ttl: 300              # cache lifetime in seconds
+
+  # Batch processing
+  batch_processing:
+    enabled: false        # disabled for single-agent
+    batch_size: 4
+
+  # Model warmup
+  model_warmup: true      # warm up models on startup
+
+# Progress Tracking
+progress_tracking:
+  stuck_threshold: 20     # steps without progress = stuck
+  timeout_multiplier: 4   # task timeout = expected_duration * multiplier
+
+  completion_criteria:
+    default: time_based   # time_based, inventory_based, position_based
+    vision_verification: false  # use vision to verify completion
+
+# Logging and Monitoring
+logging:
+  level: INFO             # DEBUG, INFO, WARNING, ERROR
+  log_dir: logs/world_builder
+  save_videos: true
+  video_dir: data/world_builder_videos
+  save_trajectories: true
+  trajectory_dir: data/trajectories
+
+  # What to log
+  log_prompts: true
+  log_actions: true
+  log_observations: false  # very verbose
+  log_metrics: true
+
+# Model Router Configuration
+model_router:
+  primary_model: nemotron
+  fallback_chain:
+    - hermes
+    - celeste
+
+  enable_caching: true
+  cache_ttl: 300          # seconds
+
+  health_check:
+    enabled: true
+    interval: 60          # seconds
+    timeout: 2.0          # seconds
+
+  retry:
+    max_attempts: 3
+    backoff_factor: 1.5   # exponential backoff
+
+# Task Templates
+task_templates:
+  # Simple tasks
+  simple:
+    max_steps: 100
+    timeout: 200
+    enable_strategic: false
+
+  # Medium tasks
+  medium:
+    max_steps: 300
+    timeout: 600
+    enable_strategic: true
+    strategic_interval: 100
+
+  # Complex tasks
+  complex:
+    max_steps: 1000
+    timeout: 2000
+    enable_strategic: true
+    strategic_interval: 50
+
+# Building Vocabulary
+building_vocabulary:
+  # Materials
+  materials:
+    - dirt
+    - stone
+    - cobblestone
+    - wood
+    - wood_planks
+    - oak_planks
+    - brick
+    - sandstone
+
+  # Structure types
+  structures:
+    - platform
+    - wall
+    - pillar
+    - tower
+    - room
+    - house
+    - bridge
+    - tunnel
+    - stairs
+    - roof
+
+  # Common dimensions
+  default_dimensions:
+    platform: [5, 1, 5]   # width, height, depth
+    wall: [5, 5, 1]
+    pillar: [1, 10, 1]
+    room: [5, 5, 5]
+    tower: [3, 20, 3]
+
+# Experimental Features
+experimental:
+  visual_prompts: false   # use images as prompts
+  structure_templates: false  # use pre-defined templates
+  terrain_adaptation: false   # adapt plans to terrain
+  collaborative_building: false  # human-agent collaboration
+  learning_from_demo: false   # learn from demonstrations

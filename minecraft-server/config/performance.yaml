@@ -1,0 +1,154 @@
+# STEVE-1 Minecraft Server Performance Configuration
+
+# Memory Settings
+memory:
+  java_heap_min: 2G
+  java_heap_max: 4G
+  agent_buffer_size: 1024
+  observation_cache_size: 512
+
+# Display Server Settings (xvfb)
+display:
+  xvfb_screen_size: "1024x768x24"
+  xvfb_server_num: 99
+  xvfb_args: "-ac +extension GLX +render -noreset"
+
+# Network Settings
+network:
+  max_connections: 10
+  connection_timeout: 30
+  retry_attempts: 3
+  retry_delay: 1
+
+# Performance Optimization
+optimization:
+  # Fast reset: Skip full world regeneration when possible
+  fast_reset: true
+
+  # Preload chunks: Load world data in advance
+  preload_chunks: true
+
+  # Disable weather: Remove weather effects for performance
+  disable_weather: true
+
+  # Disable mobs: Remove mob spawning (affects gameplay realism)
+  disable_mobs: false
+
+  # Reduce render distance: Lower for performance (affects agent vision)
+  reduce_render_distance: false
+  render_distance: 8
+
+  # Cache compiled shaders
+  cache_shaders: true
+
+  # Enable aggressive JIT compilation
+  aggressive_jit: true
+
+# Video Recording Settings
+video:
+  # Enable video recording
+  enabled: true
+
+  # Video quality: low, medium, high, ultra
+  quality: "high"
+
+  # Frames per second
+  fps: 20
+
+  # Video codec
+  codec: "libx264"
+
+  # Compression level (0-51, lower = better quality, higher size)
+  crf: 23
+
+  # Save individual frames (for debugging)
+  save_frames: false
+
+# Resource Limits
+resources:
+  # Maximum CPU threads
+  max_cpu_threads: 8
+
+  # Maximum GPU memory (MB)
+  max_gpu_memory: 8192
+
+  # Maximum disk space for videos (GB)
+  max_video_storage: 50
+
+  # Cleanup old videos after N days
+  cleanup_videos_after_days: 7
+
+# Agent Configuration
+agent:
+  # Maximum concurrent agents
+  max_concurrent_agents: 1
+
+  # Agent step timeout (seconds)
+  step_timeout: 1.0
+
+  # Agent episode timeout (seconds)
+  episode_timeout: 600
+
+  # Enable agent monitoring
+  monitoring_enabled: true
+
+  # Monitor update frequency (steps)
+  monitoring_frequency: 100
+
+# Multi-Agent Settings (for future use)
+multi_agent:
+  # Enable multi-agent mode
+  enabled: false
+
+  # Maximum number of agents
+  max_agents: 5
+
+  # Agent spawn locations
+  spawn_mode: "random"  # random, fixed, circle
+
+  # Coordination backend
+  coordination:
+    backend: "redis"
+    host: "localhost"
+    port: 6379
+    db: 0
+
+  # Shared world state
+  shared_state:
+    enabled: true
+    sync_frequency: 10  # steps
+
+# Monitoring and Logging
+monitoring:
+  # Enable performance monitoring
+  enabled: true
+
+  # Metrics to collect
+  metrics:
+    - fps
+    - memory_usage
+    - gpu_usage
+    - cpu_usage
+    - episode_length
+    - reward
+
+  # Update frequency (seconds)
+  update_frequency: 5
+
+  # Save metrics to file
+  save_to_file: true
+  metrics_file: "logs/performance.log"
+
+# Development Mode
+development:
+  # Enable debug mode
+  debug: false
+
+  # Verbose logging
+  verbose: false
+
+  # Enable profiling
+  profiling: false
+
+  # Profile output file
+  profile_output: "logs/profile.json"

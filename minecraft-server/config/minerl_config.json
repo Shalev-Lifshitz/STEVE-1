@@ -1,0 +1,35 @@
+{
+  "environment": {
+    "name": "MineRLNavigateDense-v0",
+    "reset_timeout": 5,
+    "step_timeout": 1,
+    "max_episode_steps": 1000
+  },
+  "rendering": {
+    "render_mode": "rgb_array",
+    "video_fps": 20,
+    "video_quality": "high",
+    "record_observations": true,
+    "save_format": "mp4"
+  },
+  "optimization": {
+    "fast_reset": true,
+    "preload_chunks": true,
+    "disable_weather": true,
+    "disable_mobs": false,
+    "reduce_render_distance": false
+  },
+  "multi_agent": {
+    "enabled": false,
+    "max_agents": 1,
+    "coordination_backend": "redis",
+    "shared_world": false
+  },
+  "logging": {
+    "level": "INFO",
+    "log_observations": false,
+    "log_rewards": true,
+    "log_actions": false,
+    "save_trajectories": false
+  }
+}

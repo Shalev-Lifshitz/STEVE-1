@@ -14,7 +14,7 @@ MINECLIP_CONFIG = {
     }
 }
 
-DEVICE = 'cuda' if torch.cuda.is_available() else 'cpu'
+DEVICE = 'cuda' if torch.cuda.is_available() else 'cpu'  # RTX 5070 sm_120 now supported via PyTorch nightly cu128
 
 PRIOR_INFO = {
     'mineclip_dim': 512,

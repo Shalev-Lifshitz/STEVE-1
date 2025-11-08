@@ -20,7 +20,9 @@ FPS = 30
 def run_agent(prompt_embed, gameplay_length, save_video_filepath,
               in_model, in_weights, seed, cond_scale):
     assert cond_scale is not None
-    agent, mineclip, env = load_mineclip_agent_env(in_model, in_weights, seed, cond_scale)
+    # Use MineDojo (MineStudio has Java JAXB compatibility issues)
+    # MineDojo is slower (10 min startup) but stable and proven
+    agent, mineclip, env = load_mineclip_agent_env(in_model, in_weights, seed, cond_scale, use_minestudio=False)
 
     # Make sure seed is set if specified
     obs = env.reset()

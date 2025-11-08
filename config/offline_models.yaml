@@ -1,0 +1,105 @@
+# STEVE-1 Offline Model Configuration
+
+# Model Endpoints
+models:
+  nemotron:
+    host: localhost
+    port: 8083
+    specialization: tool_calling
+    max_tokens: 4096
+    timeout: 10.0
+    description: "Action planning and tool execution"
+
+  hermes:
+    host: localhost
+    port: 8084
+    specialization: reasoning
+    max_tokens: 8192
+    timeout: 15.0
+    description: "Strategic reasoning and long-term planning"
+
+  celeste:
+    host: localhost
+    port: 8082
+    specialization: fast_response
+    max_tokens: 2048
+    timeout: 5.0
+    description: "Fast reactive decisions and emergency responses"
+
+# Adapter Settings
+adapter:
+  enable_strategic: true
+  strategic_interval: 100  # Run strategic planning every N steps
+  enable_caching: true
+  cache_ttl: 300  # Cache time-to-live in seconds
+
+# Router Settings
+router:
+  primary_model: nemotron
+  fallback_chain:
+    - hermes
+    - celeste
+  enable_caching: true
+  cache_ttl: 300
+
+# Performance Settings
+performance:
+  max_cache_size: 1000
+  enable_metrics: true
+  enable_adaptive_timeout: true
+  base_timeout: 5.0
+
+# Task-Model Mapping
+task_routing:
+  action_planning: nemotron
+  strategic: hermes
+  reactive: celeste
+  general: hermes
+
+# Optimization Settings
+optimization:
+  # Cache settings
+  cache:
+    enabled: true
+    max_size: 1000
+    ttl: 300
+
+  # Request settings
+  request:
+    default_temperature: 0.7
+    default_max_tokens: 512
+    enable_batching: false
+    batch_size: 4
+    batch_timeout: 0.1
+
+  # Latency targets (milliseconds)
+  latency_targets:
+    reactive: 100
+    tactical: 500
+    strategic: 1000
+
+# Emergency Detection
+emergency:
+  health_threshold: 4.0
+  dangerous_entities:
+    - zombie
+    - skeleton
+    - creeper
+    - spider
+    - enderman
+  enable_reactive_override: true
+
+# Logging
+logging:
+  level: INFO
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: logs/offline_models.log
+  enable_metrics_logging: true
+  metrics_interval: 100  # Log metrics every N steps
+
+# Development/Debug
+debug:
+  enable: false
+  verbose_routing: false
+  log_all_requests: false
+  save_responses: false

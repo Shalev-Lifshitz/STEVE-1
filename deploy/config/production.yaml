@@ -1,0 +1,101 @@
+# STEVE-1 Production Deployment Configuration
+
+# Environment Settings
+environment:
+  java_home: /usr/lib/jvm/java-8-openjdk-amd64
+  cuda_visible_devices: "0"  # RTX 5070
+  display: null  # Headless operation
+
+# Model Configuration
+models:
+  vpt_model: data/weights/vpt/2x.model
+  vpt_weights: data/weights/vpt/rl-from-foundation-2x.weights
+  steve1_weights: data/weights/steve1/steve1.weights
+  steve1_prior: data/weights/steve1/steve1_prior.pt
+  mineclip_weights: data/weights/mineclip/attn.pth
+
+# Agent Configuration
+agent:
+  text_cond_scale: 6.0
+  visual_cond_scale: 7.0
+  gameplay_length: 1000
+  fps: 30
+  seed: null  # Random if not specified
+
+# Resource Limits
+resources:
+  gpu_memory_limit: 12GB  # RTX 5070 has 12GB
+  max_agents_concurrent: 4  # Safe for 12GB VRAM
+  agent_memory_per_instance: 2.5GB
+  java_heap_min: 1G
+  java_heap_max: 3G
+
+# Minecraft Environment
+minecraft:
+  image_size: [640, 360]
+  render_mode: rgb_array
+  headless: true
+  fast_reset: true
+
+# Video Recording
+recording:
+  enabled: true
+  output_dir: data/recordings
+  format: mp4
+  resolution: [128, 128]  # Reduced for faster encoding
+  fps: 30
+
+# Health Checks
+health:
+  enabled: true
+  interval_seconds: 30
+  timeout_seconds: 10
+  max_failures: 3
+
+# Auto-restart
+restart:
+  enabled: true
+  on_failure: true
+  max_retries: 3
+  backoff_seconds: 5
+
+# Logging
+logging:
+  level: INFO
+  console: true
+  file: logs/steve1_production.log
+  rotation: daily
+  max_size_mb: 100
+  backup_count: 7
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+
+# Monitoring
+monitoring:
+  enabled: true
+  metrics_dir: logs/metrics
+  track_fps: true
+  track_memory: true
+  track_gpu: true
+  track_actions: true
+  export_prometheus: false  # Set true if using Prometheus
+
+# Multi-Agent Coordination
+multi_agent:
+  enabled: false
+  communication_method: file  # file, redis, or rabbitmq
+  shared_world_dir: data/shared_worlds
+  sync_interval_seconds: 1
+
+# Graceful Shutdown
+shutdown:
+  grace_period_seconds: 30
+  save_state: true
+  cleanup_temp_files: true
+
+# Performance Tuning
+performance:
+  use_amp: true  # Automatic mixed precision
+  compile_model: false  # torch.compile - experimental
+  pin_memory: true
+  num_workers: 4
+  prefetch_factor: 2
